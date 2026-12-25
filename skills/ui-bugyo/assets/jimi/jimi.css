@@ -1,0 +1,124 @@
+/* Shared type, controls and motion. Group the ledger with space and alignment. */
+.business-ui.jimi {
+  --bt-text:#202020; --bt-muted:#595959; --bt-data-muted:#555;
+  --bt-line:#e6e6e6; --bt-input:#858585; --bt-link:#262626;
+  --bt-group:#fff; --bt-secondary:white; --bt-hover:#f6f6f6;
+  --bt-selected:#f4f4f4; --bt-selected-text:#151515; --bt-place:transparent;
+  --bt-focus:#111; --bt-primary:#202020; --bt-primary-hover:#383838;
+  --bt-warning:#fafafa; --bt-warning-line:#777; --bt-warning-text:#111;
+}
+@supports (color: light-dark(black, white)) {
+  .business-ui.jimi {
+    --bt-canvas:light-dark(#fff,#1e1e1e);
+    --bt-text:light-dark(#202020,#ededed);
+    --bt-muted:light-dark(#595959,#bcbcbc);
+    --bt-data-muted:light-dark(#555,#bcbcbc);
+    --bt-line:light-dark(#e6e6e6,#444);
+    --bt-input:light-dark(#858585,#939393);
+    --bt-link:light-dark(#262626,#ededed);
+    --bt-group:var(--bt-surface); --bt-secondary:var(--bt-surface);
+    --bt-hover:light-dark(#f6f6f6,#303030);
+    --bt-selected:light-dark(#f4f4f4,#414141);
+    --bt-selected-text:light-dark(#151515,#fff);
+    --bt-focus:light-dark(#111,#eee);
+    --bt-primary:light-dark(#202020,#dedede);
+    --bt-on-primary:light-dark(#fff,#202020);
+    --bt-primary-hover:light-dark(#383838,#fff);
+    --bt-warning:light-dark(#fafafa,#372d23);
+    --bt-warning-line:light-dark(#777,#c4a37d);
+    --bt-warning-text:light-dark(#111,#ffdaa9);
+  }
+}
+.sr-only { position:absolute;width:max-content;max-width:90%;clip-path:inset(50%);pointer-events:none }
+.jimi header { border:0 }
+.jimi .shell { max-width:1040px;padding-inline:clamp(16px,5vw,64px) }
+.jimi .workspace { display:block }
+.jimi .bar { gap:8px 24px;padding-block:28px 0 }
+.jimi nav.bt-directory { border:0;gap:clamp(8px,1.5vw,24px);margin-inline-start:-8px }
+.jimi .branch { margin:0 }
+.jimi nav svg { display:none }
+.jimi nav button.bt-control.bt-place { padding-inline:8px;color:var(--bt-muted) }
+.jimi nav button.bt-control.bt-place[aria-pressed=true] { color:var(--bt-text);font-weight:600 }
+#scope { font-size:.8125rem;padding-bottom:24px }
+.jimi .bt-magnetic-layer { background:var(--bt-hover);box-shadow:none }
+.jimi button.bt-control:is(#clear,#revert,#locale,#cancel,#restore,#close) {
+  border-color:transparent;background:transparent;color:var(--bt-text);text-decoration:underline;
+  text-decoration-color:var(--bt-input);text-underline-offset:.26em;text-decoration-thickness:1px;
+}
+.jimi button.bt-control:is(#clear,#revert,#locale,#cancel,#restore,#close):hover { color:var(--bt-text);text-decoration-color:currentColor }
+.jimi #locale,.jimi #theme { font-size:.875rem }
+.jimi button.bt-primary { padding-inline:20px }
+.jimi .bt-warning { font-weight:600 }
+.jimi main { padding:26px 0 36px }
+.jimi .columns { margin:0;gap:clamp(40px,6vw,88px) }
+.jimi .bt-band { background:none;padding:0;min-height:2.3rem;align-items:baseline }
+.jimi h2 { font-size:1.4rem;line-height:1.5 }
+
+.jimi #detail { font-size:1.125rem;line-height:2.3rem }
+.jimi .filters {
+  display:flex;align-items:center;flex-wrap:wrap;gap:6px 20px;margin:0 0 24px;
+}
+.jimi .filters label:first-child { flex:1 1 12rem;max-width:20rem;position:relative }
+.jimi .filters label:first-child::before {
+  content:"";position:absolute;left:2px;top:calc(50% - 9px);width:18px;height:18px;
+  background:var(--bt-muted);pointer-events:none;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.6'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m12.5 12.5 5 5'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.jimi #query { padding-inline:30px 4px;border:0;border-bottom:1px solid var(--bt-input) }
+.jimi #query::placeholder { color:var(--bt-muted) }
+.jimi #filter { border-color:transparent;padding-inline-start:4px;cursor:pointer }
+.jimi #filter:hover { background-color:var(--bt-hover) }
+#count { margin-left:auto;font-variant-numeric:tabular-nums }
+.jimi #grid .bt-record { text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--bt-input) }
+.jimi #grid .bt-record[aria-pressed=true] { text-decoration:none }
+#panel { scroll-margin:16px }
+.jimi #close { font-size:.875rem }
+.jimi .filters label:nth-child(2) { display:grid }
+.jimi label { gap:6px }
+.jimi .filters #clear { padding-inline:4px;font-size:.875rem;white-space:nowrap }
+.jimi thead th { color:var(--bt-muted);font-size:.875rem }
+.jimi thead th:first-child { padding-left:32px }
+.jimi tbody :is(th,td) { border-bottom:1px solid transparent }
+.jimi .bt-scroll:focus-visible { outline-offset:-3px }
+.jimi button.bt-control.bt-record { padding-left:21px;position:relative }
+.jimi button.bt-record[aria-pressed=true]::before {
+  content:"";width:14px;height:14px;position:absolute;left:0;top:calc(50% - 7px);
+  background:currentColor;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8l4 4 8-9' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.jimi .identity { margin:24px 0 12px;font-size:1.125rem;font-weight:400 }
+.jimi dl { padding:0 0 20px;gap:8px;border:0;border-bottom:1px solid var(--bt-line);margin-bottom:20px }
+#edit { gap:18px }
+#edit .actions { gap:14px;margin-top:6px }
+#value:not(textarea) { text-align:right;font-variant-numeric:tabular-nums }
+@media(min-width:1060px) {
+  .jimi:has(#panel:not([hidden])) .shell { max-width:1336px }
+  .jimi .columns { grid-template-columns:minmax(0,1fr) }
+  .jimi .columns:has(#panel:not([hidden])) { grid-template-columns:minmax(0,2.35fr) minmax(300px,1fr) }
+}
+@media(max-width:1059px) {
+  .jimi .columns { gap:30px }
+  .jimi section+section { padding-top:20px;border-top:1px solid var(--bt-line) }
+  .jimi dl,#edit { max-width:32rem }
+  .jimi .identity { margin-top:12px }
+}
+@media(max-width:800px) {
+  .jimi .bar { gap:4px 12px }
+
+}
+@media(max-width:600px) {
+  #grid table[data-compact] :is(td,th) { padding-inline:5px }
+  #grid table[data-compact] thead th:first-child { padding-left:22px }
+  #grid table[data-compact] .bt-record { padding-inline:16px 0 }
+  #grid table[data-compact] .name { min-width:6.8rem }
+  .jimi nav.bt-directory { gap:0; margin-left:-4px }
+  .jimi nav .branch { flex:0 1 auto }
+  .jimi nav.bt-directory .branch button { padding-inline:3px;font-size:.875rem }
+  .jimi main { padding-block:18px }
+  .jimi .filters { gap:4px 12px;margin:0 0 12px }
+  .jimi .filters label:first-child { flex-basis:100%;max-width:none }
+  .jimi .bar { column-gap:4px;padding-top:10px }
+}
+@media(forced-colors:active) {
+  .jimi button.bt-control[aria-pressed=true] { border:2px solid Highlight }
+}

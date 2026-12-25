@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI奉行"
+  short_description: "一覧や入力欄を備えた業務画面、作業面の広い創作ツールを設計・実装する"
+  default_prompt: "$ui-bugyo 在庫管理で一覧を見ながら入出庫できる画面を作ってください。"

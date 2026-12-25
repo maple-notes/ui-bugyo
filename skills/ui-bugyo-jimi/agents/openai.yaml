@@ -1,0 +1,6 @@
+interface:
+  display_name: "UI奉行・地味"
+  short_description: "作業に必要なものだけを残し、選んだときに明細が開くミニマルな画面を作る"
+  default_prompt: "$ui-bugyo-jimi 商品を選ぶと入出庫欄が開く在庫管理を作ってください。"
+policy:
+  allow_implicit_invocation: false

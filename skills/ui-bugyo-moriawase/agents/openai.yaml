@@ -1,0 +1,6 @@
+interface:
+  display_name: "UI奉行・盛り合わせ"
+  short_description: "同じ要件で画面を3案比較し、希望があれば画像化を支援する"
+  default_prompt: "$ui-bugyo-moriawase 文書管理の初期画面を同じデータで3案比べてください。"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,6 @@
+interface:
+  display_name: "UI奉行・改善"
+  short_description: "既存の画面を点検し、影響と優先順位を添えて改善案を出す"
+  default_prompt: "$ui-bugyo-kaizen 出庫先を間違えそうな箇所と改善案を示してください。"
+policy:
+  allow_implicit_invocation: false

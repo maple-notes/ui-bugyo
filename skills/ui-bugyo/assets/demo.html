@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>業務台帳</title>
+<link rel="stylesheet" href="business-ui.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="business-ui">
+<header><div class="shell bar">
+<div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#303c4f"/><path d="M8 8v16m4-8 10-8m-10 8 10 8M14 16h10" stroke="white" stroke-width="2.4"/></svg>Kutoku Works</div>
+<div class="preferences">
+<select class="bt-control" id="theme" aria-label="配色">
+<option value="system">システム設定</option>
+<option value="light">ライト</option>
+<option value="dark">ダーク</option>
+</select>
+<button class="bt-control" id="locale"></button>
+</div>
+</div></header>
+<div class="shell workspace">
+<nav class="bt-directory bt-magnetic" data-bt-magnetic="directory"></nav>
+<main>
+<div class="line"><h1></h1><span class="bt-muted" id="scope"></span></div>
+<div class="columns">
+<section class="bt-panel" aria-labelledby="list">
+<div class="line bt-band"><h2 id="list"></h2><span id="count"></span></div>
+<div class="filters">
+<label><span id="queryLabel"></span><input id="query" type="search" class="bt-control"></label>
+<label><span id="filterLabel"></span><select id="filter" class="bt-control"></select></label>
+<button class="bt-control" id="clear"></button>
+</div>
+<div id="grid" class="bt-scroll bt-magnetic" data-bt-magnetic="rows" tabindex="0" role="region"><div id="records"></div></div>
+</section>
+<section class="bt-panel" aria-labelledby="detail">
+<h2 class="bt-band" id="detail" tabindex="-1"></h2>
+<div id="outside" class="bt-warning" hidden><p id="why"></p><button class="bt-control" id="restore"></button></div>
+<div id="editor"></div>
+<p role="status" id="status"></p>
+<div id="history"></div>
+</section>
+</div>
+</main></div>
+<dialog aria-labelledby="confirmTitle" aria-describedby="summary">
+<h2 id="confirmTitle"></h2><p id="summary"></p>
+<form method="dialog" class="actions"><button class="bt-control" value="cancel" autofocus id="cancel"></button><button class="bt-control bt-primary" value="ok" id="ok"></button></form>
+</dialog>
+<script src="data.js"></script>
+<script src="magnetic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

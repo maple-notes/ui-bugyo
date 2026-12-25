@@ -1,0 +1,6 @@
+interface:
+  display_name: "UI奉行・片付け"
+  short_description: "重複する表示や操作を見つけ、残すものと省く手間を提案する"
+  default_prompt: "$ui-bugyo-konmari 経費精算で二度入力している項目を整理してください。"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,6 @@
+interface:
+  display_name: "UI奉行・お品書き"
+  short_description: "UI奉行の9コマンドから目的に合うものを案内し、呼び出し例を示す"
+  default_prompt: "$ui-bugyo-oshinagaki 初めて使うので、目的別に使い方を教えてください。"
+policy:
+  allow_implicit_invocation: false

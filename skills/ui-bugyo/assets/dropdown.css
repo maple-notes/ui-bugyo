@@ -1,0 +1,49 @@
+/* Use the same right inset for native selects, menus and disclosures. */
+.business-ui, .bt-dropdown {
+  --bt-arrow-inset: 12px;
+  --bt-arrow-width: 12px;
+  --bt-arrow-space: calc(var(--bt-arrow-inset) + var(--bt-arrow-width) + 10px);
+  --bt-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23767d86' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+@media (forced-colors: none) {
+  :is(.business-ui select, select.bt-dropdown):not([multiple]):is(:not([size]),[size="1"],[size="0"]) {
+    appearance: none;
+    padding-right: var(--bt-arrow-space);
+    background-image: var(--bt-arrow);
+    background-repeat: no-repeat;
+    background-origin: border-box;
+    background-position: right var(--bt-arrow-inset) center;
+    background-size: var(--bt-arrow-width) 8px;
+  }
+}
+
+.business-ui :is(summary, .bt-dropdown:not(select)),
+.business-ui button.bt-control.bt-dropdown {
+  position: relative;
+  padding-right: var(--bt-arrow-space);
+}
+.business-ui summary { display: block; list-style: none; }
+.business-ui summary::-webkit-details-marker { display: none; }
+.business-ui :is(summary, .bt-dropdown:not(select))::after {
+  content: "";
+  position: absolute;
+  right: var(--bt-arrow-inset);
+  top: 50%;
+  transform: translateY(-50%);
+  width: var(--bt-arrow-width);
+  height: 8px;
+  background-color: currentColor;
+  mask: var(--bt-arrow) center / contain no-repeat;
+  pointer-events: none;
+}
+.business-ui details[open] > summary::after,
+.business-ui .bt-dropdown[aria-expanded="true"]::after {
+  transform: translateY(-50%) rotate(180deg);
+}
+@media (forced-colors: active) {
+  .business-ui :is(summary, .bt-dropdown:not(select))::after {
+    forced-color-adjust: none;
+    background-color: ButtonText;
+  }
+}

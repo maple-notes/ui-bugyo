@@ -1,0 +1,6 @@
+interface:
+  display_name: "お触れ書き"
+  short_description: "公用文を整え、ブログ・小説は文体を保って校正する（yomiyasu 必須）"
+  default_prompt: "$ofuregaki 添付の受付案内を、条件と期限を保って推敲してください。"
+policy:
+  allow_implicit_invocation: false

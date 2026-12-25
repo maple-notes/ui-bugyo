@@ -1,0 +1,6 @@
+interface:
+  display_name: "UI奉行・お触れ書き"
+  short_description: "UI文言のUnslop（yomiyasu 必須）"
+  default_prompt: "$ui-bugyo-ofuregaki この画面のラベルとエラー文言を分かりやすくしてください。"
+policy:
+  allow_implicit_invocation: false

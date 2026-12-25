@@ -1,0 +1,14 @@
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]
+*.zip
+.env
+.env.*
+/dist/
+/tmp/
+/work/
+/outputs/
+/.agents/
+/.codex/
+*.log

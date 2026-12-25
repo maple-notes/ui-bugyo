@@ -1,0 +1,6 @@
+interface:
+  display_name: "UI奉行・お任せ"
+  short_description: "お通し、定食、舟盛りから変更幅を選び、新規画面や既存画面を実装する"
+  default_prompt: "$ui-bugyo-omakase teishoku 採用した案で申請から確認までを実装してください。"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,87 @@
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+.shell{max-width:1600px;margin:auto;padding-inline:clamp(12px,2vw,32px)}
+header{background:var(--bt-surface);border-bottom:1px solid var(--bt-line)}
+.bar,.brand,nav,.line,.actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.bar{padding-block:12px;gap:8px 16px}
+.brand{font-weight:600;font-size:1rem;letter-spacing:.01em;gap:10px}
+.brand svg{width:24px;height:24px}
+.preferences{display:flex;align-items:center;gap:10px;margin-left:auto;flex-wrap:wrap}
+#theme{width:auto;min-width:0}
+.bar .preferences #locale{margin:0}
+nav button{display:flex;align-items:center;gap:8px}
+.branch{min-width:0}
+.branch button:not(:first-child){display:none}
+.branch.open>button:first-child{font-weight:600}
+.line{justify-content:space-between}
+.line.bt-band{justify-content:flex-start;gap:14px}
+main{min-width:0;padding:22px 0}
+.business-ui h1{font-size:1.5rem}
+.business-ui h2{font-size:1.125rem}
+.columns{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(294px,1fr);align-items:start;gap:clamp(20px,2.3vw,36px);margin-top:20px}
+.filters{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(124px,1fr) auto;align-items:end;gap:12px;margin:18px 0}
+label{display:grid;gap:4px;min-width:0}
+label>span,#count,#scope,.note,dt{color:var(--bt-muted);font-size:.875rem}
+input:not([type=checkbox],[type=radio]),select,textarea{width:100%;min-width:0}
+textarea{resize:vertical}
+table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--bt-line);white-space:nowrap}
+th{font-weight:400}
+thead th{background:var(--bt-group);padding:9px 10px}
+tbody th{width:1%}
+.num{text-align:right}
+.name{min-width:9rem;white-space:normal;overflow-wrap:anywhere}
+tbody tr:hover{background:var(--bt-hover)}
+tr.current{color:var(--bt-selected-text)}
+#grid:focus-visible{outline-offset:0}
+#detail:focus{outline-offset:1px}
+.identity{font-weight:600;margin:18px 0 10px;font-size:1rem}
+dl{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;margin:0 0 16px;background:var(--bt-secondary);border:1px solid var(--bt-line);padding:12px 14px}
+dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+#edit{display:grid;gap:16px}
+.actions{justify-content:flex-end;margin-top:4px}
+#outside{margin-top:12px}
+#restore{margin-top:6px}
+#hint{margin-top:-8px}
+#error:empty{display:none}
+#history:not(:empty),#summary,#error:not(:empty){margin-top:16px}
+#status:not(:empty){margin-top:12px;color:var(--bt-selected-text)}
+#history:not(:empty){padding-top:16px;border-top:1px solid var(--bt-line)}
+#history p{margin-top:8px;font-size:.875rem;white-space:pre-wrap}
+#history span{display:inline-block;color:var(--bt-muted);margin-right:12px}
+dialog{padding:24px;max-width:min(92vw,30rem)}
+#summary{white-space:pre-wrap;margin-bottom:20px}
+button:disabled{opacity:.65}
+@media(min-width:1060px){
+ .workspace{display:grid;grid-template-columns:clamp(156px,14vw,208px) minmax(0,1fr);gap:26px}
+ .workspace>nav{display:block;padding:22px 10px 0 0;min-height:calc(100vh - 65px)}
+ .branch{display:grid;justify-items:start;margin-bottom:18px;gap:3px}
+ .branch button{display:flex;text-align:start}
+ .branch button:not(:first-child){display:flex;margin-left:25px;max-width:calc(100% - 25px)}
+ .branch svg{flex:none}
+ .filters{grid-template-columns:minmax(0,1fr) auto}
+ .filters label:nth-child(2){display:none}
+}
+@media(max-width:1059px){
+ .business-ui .workspace>nav{border:0;border-bottom:1px solid var(--bt-line);padding:6px 0;gap:4px}
+ .business-ui .branch.open button:first-child{background:var(--bt-place);color:var(--bt-place-text)}
+ .columns{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+ .line{gap:4px}
+ nav svg{display:none}
+ .workspace>nav{align-items:stretch;gap:4px}
+ .branch{flex:1;display:flex}
+ .branch button:first-child{flex:1;justify-content:center}
+ .filters{grid-template-columns:1fr}
+ .filters button{justify-self:start}
+ .business-ui .bt-directory .branch button{padding-inline:2px}
+ #grid th:first-child{position:sticky;left:0;z-index:1;background:var(--bt-surface)}
+ #grid thead th:first-child{background:var(--bt-group)}
+ #grid tr.current th{background:var(--bt-selected)}
+}
+
+@media(max-width:600px){
+ #grid table[data-compact] :is(td,th){padding-inline:5px}
+ #grid table[data-compact] .name{min-width:6.8rem}
+}

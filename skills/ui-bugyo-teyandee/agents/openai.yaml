@@ -1,0 +1,6 @@
+interface:
+  display_name: "UI奉行・てやんでぇ"
+  short_description: "直前の難しい説明を、重要な注意点を残して原則3行以内に言い直す"
+  default_prompt: "$ui-bugyo-teyandee 直前の説明を短くしてください。"
+policy:
+  allow_implicit_invocation: false
