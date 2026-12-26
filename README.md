@@ -2,6 +2,8 @@
 
 バージョン 1.0.0（Codex専用）
 
+[![UI奉行 WebCM「奉行登場」篇 15秒](https://img.youtube.com/vi/Q-s6-7zwq1g/maxresdefault.jpg)](https://youtu.be/Q-s6-7zwq1g)
+
 **UI奉行に、お任せあれぃ！**
 
 Webデザイン未経験のVibe Coderによる、Webデザイン未経験のVibe Coderのための、Webデザイン未経験のVibe CoderのSkill
