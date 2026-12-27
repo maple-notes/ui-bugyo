@@ -36,7 +36,17 @@ UI奉行は、空匿ワークスが開発したCodex向けのSkillです。業�
 
 ### Skills CLIから導入
 
-`npx skills add maple-notes/ui-bugyo --skill 'ui-bugyo*' -a codex --copy -y` で、本体と用途別の9個を導入できます。日本語の文書校正に使う単体の[お触れ書き](ofuregaki/README.md)は、`npx skills add maple-notes/ui-bugyo --skill ofuregaki -a codex --copy -y --full-depth` で導入します。お触れ書きには別途 `npx skills add nanaism/yomiyasu --skill yomiyasu -a codex --copy -y` が必要です。
+プロジェクトの直下で次のコマンドを実行すると、UI奉行の本体と用途別のスキルを導入できます。1.0.0では本体1個と用途別の8個、計9個です。接頭辞で選択するにはSkills CLI 1.10.0以降が必要です。1.12.2（Node.js 22.20.0以降が必要）で導入を確認しました。特定のバージョンを使う場合は、Releasesの配布用ZIPを選んでください。
+
+```sh
+npx skills add maple-notes/ui-bugyo --skill 'ui-bugyo*' -a codex --copy -y
+```
+
+UI奉行の「お触れ書き」でUI文言や一般文書を整える場合は、先に `npx skills add nanaism/yomiyasu --skill yomiyasu -a codex --copy -y` を実行してください。ブログや小説の校正には、同じく yomiyasu を導入したうえで[単体のお触れ書き](ofuregaki/README.md)を使います。
+
+```sh
+npx skills add maple-notes/ui-bugyo --skill ofuregaki -a codex --copy -y --full-depth
+```
 
 ### ZIPから導入
 
@@ -52,7 +62,7 @@ $ui-bugyo-jimi 同人誌の入稿進行表を作ってください。原稿を�
 
 ## お品書き
 
-左はUI奉行での呼び名です。Codexには `$` で始まる依頼例を貼り付けてください。
+左はUI奉行での呼び名です。Codexには `$` で始まる依頼例を貼り付けてください。単独のスラッシュコマンドは登録しません。野暮払いは本体に含まれます。
 
 | 呼び名 | Codexでの依頼例 | 何をするか |
 |---|---|---|
@@ -63,7 +73,7 @@ $ui-bugyo-jimi 同人誌の入稿進行表を作ってください。原稿を�
 | `/moriawase` | `$ui-bugyo-moriawase 在庫管理を3案で` | 同じ要件の3案を比較 |
 | `/omakase` | `$ui-bugyo-omakase funamori この画面を作り替えて` | 初稿の作成から大胆な再設計まで実装 |
 | `/teyandee` | `$ui-bugyo-teyandee` | 直前の難しい説明を原則3行に短縮 |
-| `/ofuregaki` | `$ui-bugyo-ofuregaki この案内を推敲して` | UI文言を自然で正確にする。文書指定は従来手順 |
+| `/ofuregaki` | `$ui-bugyo-ofuregaki この案内を推敲して` | UI文言を整える。一般文書の作成・推敲にも対応 |
 | `/yabobarai` | `$ui-bugyo yabobarai このLPを改修して` | 野暮払い。既存Webの個性を保ち、必要なら構造から改善 |
 | `/oshinagaki` | `$ui-bugyo-oshinagaki` | 用途と変更範囲を案内 |
 
@@ -71,7 +81,7 @@ $ui-bugyo-jimi 同人誌の入稿進行表を作ってください。原稿を�
 
 ## AIR_MOUSの編集ルールで校正する
 
-お触れ書きは添削・推敲・校正のたびに、同梱の[汎用日本語校正リファレンス](skills/ui-bugyo/references/air-mous-proofreading.md)の全7節を読みます。新しく書いた文書の仕上げにも使います。追加のダウンロードは不要です。
+お触れ書きで文書を添削・推敲・校正するときは、同梱の[汎用日本語校正リファレンス](skills/ui-bugyo/references/air-mous-proofreading.md)の全7節を読みます。新しく書いた文書の仕上げにも使います。このリファレンスは同梱しています。お触れ書きの利用には別途 yomiyasu が必要です。
 
 公用文を基本に、提出先の指定がない箇所ではAIR_MOUSの編集ルールを使います。同じ読みでも「評判が良かった」は評価、「間に合ってよかった」は安堵の表現です。
 
@@ -102,13 +112,13 @@ $ui-bugyo ofuregaki 受付案内.md を住民向けに推敲してください�
 - [平成22年内閣訓令第1号『公用文における漢字使用等について』（PDF・5ページ）](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/sanko/koyobun/pdf/kunrei.pdf)で、行政機関が使う漢字や送り仮名の基準を確認できます。
 - [昭和48年内閣告示第2号『送り仮名の付け方』](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/okurikana/)で、通則1〜7と付表の語を確認できます。複合語は[通則6](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/okurikana/honbun06.html)、慣用が定着した「受付」「見積書」などは[通則7](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/okurikana/honbun07.html)を参照してください。[一括版PDF（8ページ）](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/okurikana/pdf/94380801_02.pdf)もあります。
 
-原典と直接照合したい場合は、保存した資料のパスを依頼に添えてください。通常の校正には同梱資料を使います。
+原典と直接照合したい場合は、保存した資料のパスを依頼に添えてください。通常の校正には yomiyasu と同梱資料を使います。
 
 ## 必要なもの
 
 - UIの作成や点検にPstackは不要です。特定のUIライブラリを前提にしません。
 - お触れ書きを使うときは利用者の環境に [yomiyasu](https://github.com/nanaism/yomiyasu) が必要です。
-- 「盛り合わせ」で画像案を作る場合は、利用できる環境でCodexの Product Design と連携します。文章で3案を比較する場合は不要です。
+- 「盛り合わせ」で画像案を作る場合は、利用できる環境でCodexの Product Design と連携します。画像を生成できない場合や「プロンプトだけ」と指定した場合は、3案分の画像生成用プロンプトを返します。文章で比較する場合は Product Design は不要です。
 
 yomiyasu と Product Design は同梱していません。見本での動作確認は生成されたすべての画面の動作や公的基準への適合を保証するものではありません。
 

@@ -13,11 +13,18 @@
    $ofuregaki 添付の受付案内を、対象と期限を保って推敲してください。
    ```
 
+Skills CLIを使う場合は、プロジェクトの直下で次の順に実行します。CLI 1.12.2で導入を確認しました。
+
+```sh
+npx skills add nanaism/yomiyasu --skill yomiyasu -a codex --copy -y
+npx skills add maple-notes/ui-bugyo --skill ofuregaki -a codex --copy -y --full-depth
+```
+
 yomiyasu を利用できるかは、呼び出したときに確認します。
 
 ## AIR_MOUSの編集ルールで校正する
 
-お触れ書きは添削・推敲・校正のたびに、同梱の[汎用日本語校正リファレンス](references/air-mous-proofreading.md)の全7節を読みます。新しく書いた文書の仕上げにも使います。追加のダウンロードは不要です。
+お触れ書きは添削・推敲・校正のたびに、同梱の[汎用日本語校正リファレンス](references/air-mous-proofreading.md)の全7節を読みます。新しく書いた文書の仕上げにも使います。このリファレンスは同梱しています。お触れ書きの利用には別途 yomiyasu が必要です。
 
 公用文を基本に、提出先の指定がない箇所ではAIR_MOUSの編集ルールを使います。同じ読みでも「評判が良かった」は評価、「間に合ってよかった」は安堵の表現です。
 
