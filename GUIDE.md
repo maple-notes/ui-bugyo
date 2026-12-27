@@ -33,7 +33,9 @@ npx skills add maple-notes/ui-bugyo --skill 'ui-bugyo*' -a codex --copy -y
 
 配置後はCodexのSkill一覧で「UI奉行」を探してください。旧版の `business-tool-design` は別の名前です。両方あるときは使いたい方を明示してください。
 
-## お品書き
+## お品書き（10通り）
+
+UI奉行は10通りの使い方があり、導入するSkillは本体1個と用途別8個の計9個です。野暮払いに専用Skillはなく、本体から呼び出します。お任せはお通し・定食・舟盛りの3段階です。単体のお触れ書きは別配布の1個です。
 
 左の呼び名はUI奉行の中で使います。Codexで入力するときは中央の例を使います。単独のスラッシュコマンドは登録しません。野暮払いは本体に含まれます。
 
@@ -49,6 +51,16 @@ npx skills add maple-notes/ui-bugyo --skill 'ui-bugyo*' -a codex --copy -y
 | `/ofuregaki` | `$ui-bugyo-ofuregaki この画面の文言を直して` | UI文言を整える。一般文書の作成・推敲にも対応 |
 | `/yabobarai` | `$ui-bugyo yabobarai このLPの改善案を出して` | 野暮払い。既存Webの個性を保ち、必要なら構造から改善 |
 | `/oshinagaki` | `$ui-bugyo-oshinagaki` | 用途と変更範囲を案内 |
+
+### お任せ：3段階の変更規模
+
+| 規模 | Codexでの依頼例 | 変更の目安 |
+| --- | --- | --- |
+| お通し | `$ui-bugyo-omakase otoshi この画面を改修して` | 画面の役割と大まかな操作順を保ち、局所的または軽い改修をする。対象範囲内ではHTMLも変更できる。 |
+| 定食 | `$ui-bugyo-omakase teishoku この画面を改修して` | 指定画面内で情報構成と一連の操作を整え、必要なら再構成する。省略時の基準。 |
+| 舟盛り | `$ui-bugyo-omakase funamori この画面を改修して` | 指定範囲を大胆に再設計する。画面間の導線や情報設計も変更できる。 |
+
+本体からは `$ui-bugyo omakase otoshi` のようにも指定できます。3段階とも、お任せの使い方を選んだ後に指定するもので、別のSkillではありません。
 
 ## UI文言と野暮払い（WebのUnslop）
 
