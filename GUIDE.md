@@ -1,6 +1,6 @@
 # UI奉行（UI BUGYO）
 
-バージョン 1.0.0（Codex専用）
+バージョン 1.0.1（Codex専用）
 
 Webデザイン未経験のVibe Coderによる、Webデザイン未経験のVibe Coderのための、Webデザイン未経験のVibe CoderのSkill
 
@@ -33,7 +33,7 @@ npx skills add maple-notes/ui-bugyo --skill 'ui-bugyo*' -a codex --copy -y
 
 配置後はCodexのSkill一覧で「UI奉行」を探してください。旧版の `business-tool-design` は別の名前です。両方あるときは使いたい方を明示してください。
 
-## お品書き（10通り）
+## お品書き
 
 UI奉行は10通りの使い方があり、導入するSkillは本体1個と用途別8個の計9個です。野暮払いに専用Skillはなく、本体から呼び出します。お任せはお通し・定食・舟盛りの3段階です。単体のお触れ書きは別配布の1個です。
 

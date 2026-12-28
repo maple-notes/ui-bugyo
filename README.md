@@ -1,6 +1,6 @@
 # UI奉行（UI BUGYO）
 
-バージョン 1.0.0（Codex専用）
+バージョン 1.0.1（Codex専用）
 
 [![UI奉行 WebCM「奉行登場」篇 15秒](https://img.youtube.com/vi/Q-s6-7zwq1g/maxresdefault.jpg)](https://youtu.be/Q-s6-7zwq1g)
 
@@ -36,7 +36,7 @@ UI奉行は、空匿ワークスが開発したCodex向けのSkillです。業�
 
 ### Skills CLIから導入
 
-プロジェクトの直下で次のコマンドを実行すると、UI奉行の本体と用途別のスキルを導入できます。1.0.0では本体1個と用途別の8個、計9個です。接頭辞で選択するにはSkills CLI 1.10.0以降が必要です。1.12.2（Node.js 22.20.0以降が必要）で導入を確認しました。特定のバージョンを使う場合は、Releasesの配布用ZIPを選んでください。
+プロジェクトの直下で次のコマンドを実行すると、UI奉行の本体と用途別のスキルを導入できます。1.0.1では本体1個と用途別の8個、計9個です。接頭辞で選択するにはSkills CLI 1.10.0以降が必要です。1.12.2（Node.js 22.20.0以降が必要）で導入を確認しました。特定のバージョンを使う場合は、Releasesの配布用ZIPを選んでください。
 
 ```sh
 npx skills add maple-notes/ui-bugyo --skill 'ui-bugyo*' -a codex --copy -y
@@ -60,7 +60,7 @@ $ui-bugyo-jimi 同人誌の入稿進行表を作ってください。原稿を�
 
 本体だけで使う場合は `skills/ui-bugyo/` のみを配置し、`$ui-bugyo jimi` と続けて指定します。用途別の8個は本体を参照します。詳しくは[導入ガイド](GUIDE.md)と[CodexのSkillの説明](https://developers.openai.com/codex/skills/)をご覧ください。
 
-## お品書き（10通り）
+## お品書き
 
 UI奉行は10通りの使い方があり、導入するSkillは本体1個と用途別8個の計9個です。野暮払いに専用Skillはなく、本体から呼び出します。お任せはお通し・定食・舟盛りの3段階です。単体のお触れ書きは別配布の1個です。
 
